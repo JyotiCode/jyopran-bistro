@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Fresh Food",
+    "description": "Prepared fresh every day using premium ingredients.",
+    "icon": "UtensilsCrossed"
+  },
+  {
+    "title": "Skilled Chef",
+    "description": "Professional chefs with years of experience.",
+    "icon": "ChefHat"
+  },
+  {
+    "title": "Fast Delivery",
+    "description": "Hot and delicious food delivered quickly.",
+    "icon": "Bike"
+  },
+  {
+    "title": "Quality Service",
+    "description": "We believe every customer deserves the best.",
+    "icon": "HeartHandshake"
+  }
+]

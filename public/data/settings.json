@@ -1,0 +1,21 @@
+{
+  "username": "admin",
+  "password": "admin123",
+  "adminRole": "Restaurant Manager",
+  "adminEmail": "jyoti@gmail.com",
+  "restaurantName": "JyoPran Bistro",
+  "tagline": "Best Restaurant in Patna ",
+  "heroDescription": "Experience premium dining with freshly prepared dishes,\n exceptional service, and an unforgettable atmosphere.",
+  "footerdescription": "Premium dining experience with authentic flavours, elegant ambience, and exceptional hospitality.",
+  "phone": "+91 7321898831",
+  "email": "hello@jyopran.com",
+  "address": "JyoPran Bistro, Patna, Bihar, In",
+  "openingTime": " 10:00 Am",
+  "closingTime": "11:00 Pm",
+  "facebook": "jyopran",
+  "instagram": "jyopran",
+  "twitter": "jyopran",
+  "aboutTitle": "Every Flavor Tells a Story",
+  "aboutDescription": " Welcome to JyoPran Bistro, where every dish is prepared using fresh ingredients and authentic recipes. Our chefs combine traditional flavors with modern presentation to create an unforgettable dining experience.\nA sanctuary of quiet luxury and culinary artistry where every detail is thoughtfully curated. Basking in warm, ambient lighting and soft, natural textures,our space is designed to be an aesthetic retreat from the ordinary—a seamless blend of modern elegance and timeless comfort.",
+  "establishedYear": "2026"
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Chicken Burger",
+    "price": "249",
+    "description": "Juicy grilled chicken burger.",
+    "image": "/uploads/1785151070073-chicken-bur.webp",
+    "id": 2
+  },
+  {
+    "id": 3,
+    "name": "White Sauce Pasta",
+    "price": "349",
+    "image": "/white sauce pasta.jpg",
+    "description": "Creamy pasta with herbs.",
+    "category": "Pasta",
+    "status": "available"
+  },
+  {
+    "id": 4,
+    "name": "Chocolate Cake",
+    "price": "199",
+    "image": "/cho-cake.jpg",
+    "description": "Rich chocolate layered cake.",
+    "category": "Desert",
+    "status": "available"
+  },
+  {
+    "id": 5,
+    "name": "Hyderbadi biryani",
+    "price": "299",
+    "image": "/ch-biryani.avif",
+    "description": "fresh hyberabadi style chicken biryani ",
+    "category": "Biryani",
+    "status": "available"
+  },
+  {
+    "id": 6,
+    "name": "Hot sizling brownie",
+    "price": "399",
+    "image": "/brownie.jpg",
+    "description": "hot sizling brownie with rich chocolate layered",
+    "category": "Desert",
+    "status": "available"
+  },
+  {
+    "name": "Margherita Pizza",
+    "price": "199",
+    "description": "Fresh mozzarella with basil and special restaurant style sauce with extra herbs ",
+    "image": "/mar-pizza.avif",
+    "category": "Pizza",
+    "status": "Available",
+    "id": 1785142489304
+  },
+  {
+    "name": "Sandwitch",
+    "price": "140",
+    "description": "chesse corn stuffted sanswitch",
+    "image": "/sandwitch.jpg",
+    "category": "Sandwitch",
+    "status": "Available",
+    "id": 1785145752491
+  }
+]

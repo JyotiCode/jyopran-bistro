@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1785319381879,
+    "title": "Sandwitch",
+    "image": "/uploads/1785319381828-sandwitch.jpg"
+  },
+  {
+    "id": 1785319411561,
+    "title": "Dinning Table",
+    "image": "/uploads/1785319411508-reser_table.png"
+  },
+  {
+    "id": 1785328539945,
+    "title": "white sauce pasta",
+    "image": "/uploads/1785328539929-white sauce pasta.jpg"
+  },
+  {
+    "id": 1785328563405,
+    "title": "pizza",
+    "image": "/uploads/1785328563385-mar-pizza.avif"
+  },
+  {
+    "id": 1785328579750,
+    "title": "Biryani",
+    "image": "/uploads/1785328579725-ch-biryani.avif"
+  },
+  {
+    "id": 1785328598578,
+    "title": "brownie",
+    "image": "/uploads/1785328598529-brownie.jpg"
+  },
+  {
+    "id": 1785328610603,
+    "title": "cake",
+    "image": "/uploads/1785328610568-cho-cake.jpg"
+  },
+  {
+    "id": 1785328634738,
+    "title": "burger",
+    "image": "/uploads/1785328634720-chicken-bur.webp"
+  }
+]

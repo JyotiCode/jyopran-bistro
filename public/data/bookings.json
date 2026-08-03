@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "shivani kumari Gupta",
+    "phone": "7890654321",
+    "persons": "1",
+    "date": "2026-07-23",
+    "time": "18:23",
+    "message": "single table booking ",
+    "status": "Approved"
+  },
+  {
+    "id": 3,
+    "name": "gappy",
+    "phone": "7654321234",
+    "persons": "2",
+    "date": "2026-07-21",
+    "time": "19:28",
+    "message": "book the table for birthday party",
+    "status": "Approved"
+  },
+  {
+    "id": 4,
+    "name": "jyoti",
+    "phone": "9876543212",
+    "persons": "1",
+    "date": "2026-07-22",
+    "time": "17:36",
+    "message": "table booking",
+    "status": "Approved"
+  },
+  {
+    "id": 5,
+    "name": "Satish Sharma",
+    "phone": "9504987650",
+    "persons": "1",
+    "date": "2026-07-24",
+    "time": "19:16",
+    "message": "window side",
+    "status": "Approved"
+  },
+  {
+    "id": 6,
+    "name": "Rohit Sharma",
+    "phone": "9876543212",
+    "persons": "2",
+    "date": "2026-07-25",
+    "time": "18:05",
+    "message": "book for birthday party",
+    "status": "Approved"
+  },
+  {
+    "id": 7,
+    "name": "akku",
+    "phone": "7865432123",
+    "persons": "1",
+    "date": "2026-07-26",
+    "time": "19:14",
+    "message": "",
+    "status": "Approved"
+  },
+  {
+    "id": 8,
+    "name": "anya",
+    "phone": "8976543212",
+    "persons": "1",
+    "date": "2026-07-27",
+    "time": "19:11",
+    "message": "",
+    "status": "Approved"
+  },
+  {
+    "id": 9,
+    "name": "nisha sharma",
+    "phone": "7856432145",
+    "persons": "5",
+    "date": "2026-07-25",
+    "time": "21:18",
+    "message": "",
+    "status": "Approved"
+  },
+  {
+    "id": 10,
+    "name": "mansi",
+    "phone": "9876098765",
+    "persons": "1",
+    "date": "2026-08-05",
+    "time": "22:04",
+    "message": "",
+    "status": "Pending"
+  }
+]

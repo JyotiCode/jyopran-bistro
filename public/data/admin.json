@@ -1,0 +1,20 @@
+{
+  "username": "admin",
+  "password": "$2b$10$K1S94NQFcOBefguBcdkrEeMWbKYNKcZyXYoVkwzcKRotWUCV5sZTa",
+  "fullName": "Jyoti Sharma",
+ 
+   "adminEmail": "jyoti@gmail.com",
+  "phone": "7277627052",
+  "role": "Restaurant Manager",
+  "image": "/uploads/1785405206724-WhatsApp Image 2026-07-10 at 5.44.08 PM.jpeg",
+ 
+  "preferences": {
+    "emailNotifications": true,
+    "reservationNotifications": true,
+    "soundNotifications": true,
+    "desktopNotifications": false,
+    "theme": "dark",
+    "autoLogout": "30",
+    "language": "English"
+  }
+}
