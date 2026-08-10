@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-
 interface ReservationData {
   title: string;
   subtitle: string;
@@ -14,6 +13,7 @@ interface ReservationData {
 }
 
 export default function page() {
+  // store the static information of reservation page
   const [reservation, setReservation] = useState<ReservationData | null>(null);
 
   const [formData, setFormData] = useState({
@@ -36,6 +36,7 @@ export default function page() {
 
   const [loading, setLoading] = useState(false);
 
+//store the available tables for Date+Time 
   const [availableTables, setAvailableTables] = useState<number | null>(null);
 
   useEffect(() => {
@@ -212,9 +213,7 @@ export default function page() {
       newErrors.message = "Message must contain at least 10 characters.";
       isValid = false;
     }
-
     setErrors(newErrors);
-
     return isValid;
   };
 
@@ -361,35 +360,20 @@ export default function page() {
         </div>
 
         {/* content */}
-        <div
-          className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10
-md:gap-14
-lg:gap-20 xl:gap-24 items-center "
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 md:gap-14 lg:gap-20 xl:gap-24 items-center ">
           <div className="relative overflow-hidden rounded-2xl w-full  group">
             <Image
               src="/bistro1.png"
               alt="Reservation Table"
               width={300}
               height={400}
-              className="w-full h-72
-sm:h-96
-md:h-[450px]
-lg:h-[500px] xl:h-[600px] object-cover transition duration-700 group-hover:scale-110"
+              className="w-full h-72 sm:h-96 md:h-[450px] lg:h-[500px] xl:h-[600px] object-cover transition duration-700 group-hover:scale-110"
             />
           </div>
 
           {/* Content */}
           <div className="w-full text-center lg:text-left ">
-            <p
-              className="mt-4
-lg:mt-6
-text-sm
-sm:text-base xl:text-lg
-leading-7
-sm:leading-8
-text-yellow-400"
-            >
+            <p className="mt-4 lg:mt-6 text-sm sm:text-base md:text-lg leading-7 sm:leading-8  xl:text-lg text-yellow-400">
               {reservation.description}
             </p>
 
@@ -399,13 +383,10 @@ text-yellow-400"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                 <div>
-                  <input id="name" aria-label="Your Name"
-                    className="w-full bg-transparent border border-gray-700 px-4
-sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
+                  <input
+                    id="name"
+                    aria-label="Your Name"
+                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -414,17 +395,16 @@ sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     placeholder="Your Name"
                   />
 
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.name}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                    {errors.name}
+                  </p>
                 </div>
 
                 <div>
-                  <input id="phone"   aria-label="Phone Number"
-                    className="w-full bg-transparent border border-gray-700 px-4
-sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
+                  <input
+                    id="phone"
+                    aria-label="Phone Number"
+                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -432,19 +412,18 @@ sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     onBlur={handleBlur}
                     placeholder="Phone"
                   />
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.phone}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                    {errors.phone}
+                  </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                  <input id="persons" aria-label="Number of Persons"
-                    className="w-full bg-transparent border border-gray-700 px-4
-sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
+                  <input
+                    id="persons"
+                    aria-label="Number of Persons"
+                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     type="number"
                     name="persons"
                     value={formData.persons}
@@ -452,17 +431,16 @@ sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     onBlur={handleBlur}
                     placeholder="Persons"
                   />
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.persons}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                    {errors.persons}
+                  </p>
                 </div>
 
                 <div>
-                  <input id="date" aria-label="Reservation Date"
-                    className="w-full bg-transparent border border-gray-700 px-4
-sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
+                  <input
+                    id="date"
+                    aria-label="Reservation Date"
+                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     style={{ colorScheme: "dark" }}
                     type="date"
                     name="date"
@@ -473,16 +451,16 @@ sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     onChange={handleChange}
                   />
 
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.date}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                    {errors.date}
+                  </p>
                 </div>
 
                 <div>
-                  <input id="time" aria-label="Reservation Date"
-                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
+                  <input
+                    id="time"
+                    aria-label="Reservation Date"
+                    className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
                     style={{ colorScheme: "dark" }}
                     type="time"
                     name="time"
@@ -493,26 +471,26 @@ sm:text-base xl:text-lg text-white outline-none focus:border-yellow-500"
 
                   {availableTables !== null && (
                     <p
-                      className={`mt-2 text-sm sm:text-base font-semibold${availableTables > 0 ? "text-green-500" : "text-red-500"
-                        }`}
+                      className={`mt-2 text-sm sm:text-base font-semibold${
+                        availableTables > 0 ? "text-green-500" : "text-red-500"
+                      }`}
                     >
                       {availableTables > 0
                         ? ` Tables Available: ${availableTables}`
                         : " No Tables Available"}
                     </p>
                   )}
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.time}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                    {errors.time}
+                  </p>
                 </div>
               </div>
 
               <div>
-                <textarea id="message" aria-label="Additional Message"
-                  className="w-full bg-transparent border border-gray-700 px-4
-sm:px-5
-py-3
-sm:py-4
-text-sm
-sm:text-base text-white outline-none focus:border-yellow-500 resize-none"
+                <textarea
+                  id="message"
+                  aria-label="Additional Message"
+                  className="w-full bg-transparent border border-gray-700 px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base text-white outline-none focus:border-yellow-500 resize-none"
                   rows={5}
                   name="message"
                   value={formData.message}
@@ -520,35 +498,27 @@ sm:text-base text-white outline-none focus:border-yellow-500 resize-none"
                   onBlur={handleBlur}
                   placeholder="Message(Optional)"
                 />
-                <p className="mt-1 text-xs sm:text-sm text-red-500">{errors.message}</p>
+                <p className="mt-1 text-xs sm:text-sm text-red-500">
+                  {errors.message}
+                </p>
               </div>
 
               <button
                 type="submit"
                 disabled={loading || availableTables === 0}
-                className={`w-full
-sm:w-auto
-px-8
-sm:px-10
-xl:px-12
-py-3
-sm:py-4
-text-sm
-uppercase
-tracking-[2px]
-sm:tracking-[4px]
-transition
-    ${loading || availableTables === 0
-                    ? "bg-gray-500 cursor-not-allowed text-white"
-                    : "border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black"
-                  }`}
+                className={`w-full sm:w-auto px-8 sm:px-10 xl:px-12 py-3 sm:py-4 text-sm uppercase tracking-[2px] sm:tracking-[4px] transition
+                 ${
+                   loading || availableTables === 0
+                     ? "bg-gray-500 cursor-not-allowed text-white"
+                     : "border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black"
+                 }`}
               >
                 {loading ? "Booking..." : "Book Now"}
               </button>
             </form>
           </div>
         </div>
-        <ToastContainer position="top-right" autoClose={3000} theme="dark"/>
+        <ToastContainer position="top-right" autoClose={3000} theme="dark" />
       </div>
     </section>
   );

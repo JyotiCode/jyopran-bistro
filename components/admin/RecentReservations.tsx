@@ -15,15 +15,12 @@ interface Props {
   bookings: Booking[];
 }
 
-export default function RecentReservations({
-  bookings,
-}: Props) {
-
-const router = useRouter(); 
+export default function RecentReservations({ bookings }: Props) {
+  const router = useRouter();
 
   const latest = [...bookings].reverse().slice(0, 5);
 
-   const getStatusStyle = (status: string) => {
+  const getStatusStyle = (status: string) => {
     switch (status) {
       case "Approved":
         return "bg-green-100 text-green-700";
@@ -38,18 +35,14 @@ const router = useRouter();
 
   return (
     <div className="bg-white rounded-3xl shadow-md border border-gray-200 p-6 h-full">
-
-
-       {/* Header */}
+      {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-      <h2 className="text-xl font-bold text-gray-800">
-        Recent Reservations
-      </h2>
+          <h2 className="text-xl font-bold text-gray-800">
+            Recent Reservations
+          </h2>
 
-      <p className="text-sm text-gray-500">
-            Latest customer bookings
-          </p>
+          <p className="text-sm text-gray-500">Latest customer bookings</p>
         </div>
 
         <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
@@ -57,80 +50,73 @@ const router = useRouter();
         </div>
       </div>
 
-{/* List */}
+      {/* List */}
       <div className="space-y-4">
         {latest.length > 0 ? (
-        latest.map((booking) => (
-          <div
-            key={booking.id}
-            className="flex justify-between items-center p-4 rounded-2xl hover:bg-gray-50 transition-all duration-300"
-          >
+          latest.map((booking) => (
+            <div
+              key={booking.id}
+              className="flex justify-between items-center p-4 rounded-2xl hover:bg-gray-50 transition-all duration-300"
+            >
+              {/* Left */}
+              <div className="flex items-center gap-4">
+                {/* Avatar */}
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-white font-bold flex items-center justify-center">
+                  {booking.name.charAt(0).toUpperCase()}
+                </div>
 
-            {/* Left */}
-            <div className="flex items-center gap-4">
+                <div>
+                  <h3 className="font-medium">{booking.name}</h3>
 
- {/* Avatar */}
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-white font-bold flex items-center justify-center">
-                {booking.name.charAt(0).toUpperCase()}
+                  <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
+                    <span className="flex items-center gap-1">
+                      <CalendarDays size={14} />
+                      {booking.date}
+                    </span>
+
+                    <span className="flex items-center gap-1">
+                      <Clock3 size={14} />
+                      {booking.time}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-            <div>
-              <h3 className="font-medium">
-                {booking.name}
-              </h3>
-
-               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
-
-                  <span className="flex items-center gap-1">
-                    <CalendarDays size={14} />
-                    {booking.date}
-                  </span>
-
-                  <span className="flex items-center gap-1">
-                    <Clock3 size={14} />
-                    {booking.time}
-                  </span>
-
-                </div>
+              {/* Status */}
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(
+                  booking.status,
+                )}`}
+              >
+                {booking.status}
+              </span>
             </div>
- </div>
-
-  {/* Status */}
-            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(
-                booking.status
-              )}`}>
-              {booking.status}
-            </span>
-          </div>
-        ))
-        
-      ):(
+          ))
+        ) : (
           <div className="flex flex-col items-center justify-center py-14 text-center">
-      <CalendarDays
-        size={50}
-        className="text-gray-300 mb-4"
-      />
+            <CalendarDays size={50} className="text-gray-300 mb-4" />
 
-      <h3 className="text-lg font-semibold text-gray-700">
-        No Recent Reservations
-      </h3>
+            <h3 className="text-lg font-semibold text-gray-700">
+              No Recent Reservations
+            </h3>
 
-      <p className="text-sm text-gray-500 mt-2">
-        New reservations will appear here.
-      </p>
-    </div>
-
+            <p className="text-sm text-gray-500 mt-2">
+              New reservations will appear here.
+            </p>
+          </div>
         )}
       </div>
- {/* Footer */}
- <div className="flex justify-center align-center">
- {latest.length > 0 && (
-      <button onClick={() => router.push("/admin/reservations")} className="mt-6  p-4 rounded-xl bg-gray-200 hover:bg-gray-500  transition font-semibold text-gray-700">
-        View All Reservations
-      </button>)}
+      {/* Footer */}
+      <div className="flex justify-center align-center">
+        {latest.length > 0 && (
+          <button
+            onClick={() => router.push("/admin/reservations")}
+            className="mt-6  p-4 rounded-xl bg-gray-200 hover:bg-gray-500  transition font-semibold text-gray-700"
+          >
+            View All Reservations
+          </button>
+        )}
       </div>
     </div>
-
-    
   );
 }

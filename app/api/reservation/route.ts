@@ -18,24 +18,24 @@ export async function POST(request: Request) {
     const formData = await request.json();
 
     // Allow bookings only from today to the next 14 days
-const bookingDate = new Date(formData.date);
-bookingDate.setHours(0, 0, 0, 0);
+    const bookingDate = new Date(formData.date);
+    bookingDate.setHours(0, 0, 0, 0);
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-const maxDate = new Date(today);
-maxDate.setDate(maxDate.getDate() + 14);
+    const maxDate = new Date(today);
+    maxDate.setDate(maxDate.getDate() + 14);
 
-if (bookingDate < today || bookingDate > maxDate) {
-  return NextResponse.json(
-    {
-      success: false,
-      message: "Reservations can only be made within the next 14 days.",
-    },
-    { status: 400 }
-  );
-}
+    if (bookingDate < today || bookingDate > maxDate) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Reservations can only be made within the next 14 days.",
+        },
+        { status: 400 },
+      );
+    }
 
     const filePath = path.join(
       process.cwd(),
@@ -89,7 +89,8 @@ if (bookingDate < today || bookingDate > maxDate) {
 
     return NextResponse.json({
       success: true,
-      message: "Reservation request submitted successfully. Please wait for confirmation from the restaurant.",
+      message:
+        "Reservation request submitted successfully. Please wait for confirmation from the restaurant.",
     });
   } catch {
     return NextResponse.json(

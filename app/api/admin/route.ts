@@ -12,7 +12,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { message: "Failed to load admin profile." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -21,11 +21,7 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
 
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(body, null, 2),
-      "utf-8"
-    );
+    await fs.writeFile(filePath, JSON.stringify(body, null, 2), "utf-8");
 
     return NextResponse.json({
       success: true,
@@ -37,7 +33,7 @@ export async function PUT(request: Request) {
         success: false,
         message: "Failed to update profile.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

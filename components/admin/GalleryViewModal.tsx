@@ -29,9 +29,7 @@ export default function GalleryViewModal({
           ✕
         </button>
 
-        <h2 className="text-2xl font-bold mb-4 text-center">
-          {image.title}
-        </h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">{image.title}</h2>
 
         <div className="flex justify-center">
           <Image

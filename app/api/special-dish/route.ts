@@ -2,12 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 
-const filePath = path.join(
-  process.cwd(),
-  "public",
-  "data",
-  "specialDish.json"
-);
+const filePath = path.join(process.cwd(), "public", "data", "specialDish.json");
 
 export async function GET() {
   try {
@@ -21,7 +16,7 @@ export async function GET() {
 
     return NextResponse.json(
       { message: "Failed to load special dish" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -29,32 +24,23 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
     // Read existing dish
-    const oldDish = JSON.parse(
-      await fs.readFile(filePath, "utf-8")
-    );
+    const oldDish = JSON.parse(await fs.readFile(filePath, "utf-8"));
     // Delete old image if a new one is uploaded
     if (
       oldDish.image &&
       oldDish.image !== body.image &&
       oldDish.image.startsWith("/uploads/")
     ) {
-      const oldImagePath = path.join(
-        process.cwd(),
-        "public",
-        oldDish.image
-      );
-       try {
+      const oldImagePath = path.join(process.cwd(), "public", oldDish.image);
+      try {
         await fs.unlink(oldImagePath);
       } catch {
         console.log("Old image not found.");
       }
     }
 
-     // Save updated dish
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(body, null, 2)
-    );
+    // Save updated dish
+    await fs.writeFile(filePath, JSON.stringify(body, null, 2));
 
     return NextResponse.json({
       success: true,
@@ -68,7 +54,7 @@ export async function PUT(request: Request) {
         success: false,
         message: "Failed to update special dish",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

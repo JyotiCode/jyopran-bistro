@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
         success: false,
         message: "Failed to update settings",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

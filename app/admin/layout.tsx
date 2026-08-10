@@ -19,26 +19,17 @@ export default function AdminLayout({
 
   return (
     <div className=" bg-slate-100 min-h-screen">
-
       {/* Sidebar */}
-      <Sidebar
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
-       <div
+      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+      <div
         className={`transition-all duration-300 ${
           sidebarOpen ? "lg:ml-64" : "lg:ml-16"
         }`}
       >
-      <Header
-          sidebarOpen={sidebarOpen}
-          setSidebarOpen={setSidebarOpen}
-        />
+        <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
-      {/* Main Content */}
-        <main className="p-6 mt-20">
-          {children}
-          </main>
+        {/* Main Content */}
+        <main className="p-6 mt-20">{children}</main>
       </div>
     </div>
   );

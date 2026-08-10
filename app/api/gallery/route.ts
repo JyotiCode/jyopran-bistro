@@ -2,12 +2,7 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 
-const filePath = path.join(
-  process.cwd(),
-  "public",
-  "data",
-  "gallery.json"
-);
+const filePath = path.join(process.cwd(), "public", "data", "gallery.json");
 
 export async function GET() {
   try {
@@ -53,7 +48,7 @@ export async function POST(request: Request) {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -65,15 +60,10 @@ export async function PUT(request: Request) {
     const data = await fs.readFile(filePath, "utf-8");
     const gallery = JSON.parse(data);
 
-    const index = gallery.findIndex(
-      (item: any) => item.id === body.id
-    );
+    const index = gallery.findIndex((item: any) => item.id === body.id);
 
     if (index === -1) {
-      return NextResponse.json(
-        { message: "Image not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ message: "Image not found" }, { status: 404 });
     }
 
     gallery[index] = {
@@ -82,10 +72,7 @@ export async function PUT(request: Request) {
       image: body.image,
     };
 
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(gallery, null, 2)
-    );
+    await fs.writeFile(filePath, JSON.stringify(gallery, null, 2));
 
     return NextResponse.json({
       success: true,
@@ -99,7 +86,7 @@ export async function PUT(request: Request) {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -112,14 +99,9 @@ export async function DELETE(request: Request) {
     const data = await fs.readFile(filePath, "utf-8");
     const gallery = JSON.parse(data);
 
-    const updatedGallery = gallery.filter(
-      (item: any) => item.id !== id
-    );
+    const updatedGallery = gallery.filter((item: any) => item.id !== id);
 
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(updatedGallery, null, 2)
-    );
+    await fs.writeFile(filePath, JSON.stringify(updatedGallery, null, 2));
 
     return NextResponse.json({
       success: true,
@@ -133,7 +115,7 @@ export async function DELETE(request: Request) {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

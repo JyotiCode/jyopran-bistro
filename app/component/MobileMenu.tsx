@@ -35,6 +35,14 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       .then((data) => setSettings(data));
   }, []);
 
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Menu", href: "/menu" },
+    { name: "Gallery", href: "/gallery" },
+    { name: "Contact", href: "/contact" },
+  ];
+
   return (
     //React Fragment
     <>
@@ -47,7 +55,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       ></div>
 
       {/* Sidebar */}
-      <aside id="mobile-menu"
+      <aside
+        id="mobile-menu"
         className={`fixed top-0 left-0 h-screen w-80 bg-[#111111] z-50 transform transition-transform duration-500 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
@@ -55,16 +64,17 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         {/* Header */}
         <div className="flex items-center justify-between p-6">
           <Image
-            src="/logo.png"
+            src="/jyopran-logo.png"
             alt={settings.restaurantName}
             width={170}
             height={60}
           />
 
-          <button onClick={onClose}
-          aria-label="Close navigation menu"
-          className="p-2 rounded-md"
->
+          <button
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="p-2 rounded-md"
+          >
             <XIcon className="text-white hover:text-yellow-500" />
           </button>
         </div>
@@ -72,16 +82,16 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
         {/* Navigation */}
         <nav className="mt-6">
-          {["Home", "Menu", "About", "Gallery", "Contact"].map((item) => (
+          {navLinks.map((link) => (
             <Link
-              key={item}
-              href="/"
+              key={link.href}
+              href={link.href}
               onClick={onClose}
               className="flex items-center px-8 py-4 text-white border-b border-gray-800 hover:text-yellow-500 transition"
             >
               <span className="mr-3 text-yellow-500"></span>
 
-              {item}
+              {link.name}
             </Link>
           ))}
         </nav>

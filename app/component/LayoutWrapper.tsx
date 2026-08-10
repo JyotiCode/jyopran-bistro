@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import TopNavbar from "./TopNavbar";
+import { useState, useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -9,26 +10,35 @@ export default function LayoutWrapper({
 }: {
   children: React.ReactNode;
 }) {
+  const [isScrolled, setIsScrolled] = useState(false);
 
-     const pathname = usePathname();
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
 
-   const hideLayout =
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const pathname = usePathname();
+
+  const hideLayout =
     pathname.startsWith("/admin") ||
     pathname === "/sitemap" ||
     pathname === "/sitemap.html";
 
   return (
     <>
-     {!hideLayout && (
-        <div className="absolute top-0 left-0 w-full z-50">
-          <TopNavbar />
-          <Navbar />
+      {!hideLayout && (
+        <div>
+          <TopNavbar isScrolled={isScrolled} />
+          <Navbar isScrolled={isScrolled} />
         </div>
       )}
-<main className="flex-1">{children}</main>
-        
+      <main className="flex-1">{children}</main>
 
-        {!hideLayout && <Footer />}
+      {!hideLayout && <Footer />}
     </>
   );
 }

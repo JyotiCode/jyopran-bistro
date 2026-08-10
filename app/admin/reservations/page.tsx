@@ -15,13 +15,11 @@ interface Booking {
 }
 
 export default function Page() {
-
   const [bookings, setBookings] = useState<Booking[]>([]);
 
   const [search, setSearch] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
-
 
   useEffect(() => {
     async function getBookings() {
@@ -35,38 +33,28 @@ export default function Page() {
     getBookings();
   }, []);
 
-
   const filteredBookings = bookings.filter((booking) => {
-
     const matchesSearch =
       booking.name.toLowerCase().includes(search.toLowerCase()) ||
       booking.phone.includes(search);
 
-    const matchesDate =
-      selectedDate === "" || booking.date === selectedDate;
+    const matchesDate = selectedDate === "" || booking.date === selectedDate;
 
     const matchesStatus =
       statusFilter === "All" || booking.status === statusFilter;
 
-
     return matchesSearch && matchesDate && matchesStatus;
   });
-
 
   return (
     <>
       <div className="p-6">
-        <h1 className="text-3xl font-bold text-center">
-          Reservations
-        </h1>
+        <h1 className="text-3xl font-bold text-center">Reservations</h1>
 
-        <p className="mt-4 text-center">
-          Reservation list will appear here
-        </p>
+        <p className="mt-4 text-center">Reservation list will appear here</p>
       </div>
 
-
-      <ReservationTable 
+      <ReservationTable
         bookings={filteredBookings}
         search={search}
         setSearch={setSearch}
@@ -76,7 +64,6 @@ export default function Page() {
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
       />
-
     </>
   );
 }

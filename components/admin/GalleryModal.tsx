@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface GalleryModalProps {
   open: boolean;
@@ -19,21 +19,15 @@ export default function GalleryModal({
   setImageFile,
   onSave,
 }: GalleryModalProps) {
-     if (!open) return null;
+  if (!open) return null;
 
-     
-     
-      return (
+  return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl w-full max-w-md p-6">
-        <h2 className="text-2xl font-bold mb-6">
-          Add Gallery Image
-        </h2>
+        <h2 className="text-2xl font-bold mb-6">Add Gallery Image</h2>
 
         <div className="mb-4">
-          <label className="block mb-2 font-medium">
-            Title
-          </label>
+          <label className="block mb-2 font-medium">Title</label>
 
           <input
             type="text"
@@ -45,28 +39,20 @@ export default function GalleryModal({
         </div>
 
         <div className="mb-6">
-          <label className="block mb-2 font-medium">
-            Select Image
-          </label>
-             <input
-  type="file"
-  accept="image/*"
-  onChange={(e)=>{
-
-    if(e.target.files){
-       setImageFile(e.target.files?.[0] || null)
-    }
-
-  }}
-  className="w-full border rounded-lg p-3"
-/>
-
-
-          
-              
+          <label className="block mb-2 font-medium">Select Image</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => {
+              if (e.target.files) {
+                setImageFile(e.target.files?.[0] || null);
+              }
+            }}
+            className="w-full border rounded-lg p-3"
+          />
         </div>
 
- <div className="flex justify-end gap-3">
+        <div className="flex justify-end gap-3">
           <button
             onClick={() => setOpen(false)}
             className="px-4 py-2 border rounded-lg"
@@ -74,13 +60,14 @@ export default function GalleryModal({
             Cancel
           </button>
 
-          <button  onClick={onSave}className="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg">
+          <button
+            onClick={onSave}
+            className="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg"
+          >
             Save
           </button>
         </div>
-         </div>
+      </div>
     </div>
-
-  
-);
+  );
 }

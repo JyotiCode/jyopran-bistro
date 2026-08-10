@@ -41,7 +41,6 @@ export default function Footer() {
   }, []);
 
   return (
-    
     <footer className=" relative overflow-hidden bg-[#111] text-white">
       {/* Background */}
       <div
@@ -52,30 +51,20 @@ export default function Footer() {
         <div className="absolute inset-0 bg-gray/90" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/*
-          TOP BRANDING
-   */}
+          {/*TOP BRANDING*/}
 
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 pt-10 sm:pt-12 pb-10 sm:pb-12">
+          <div className="max-w-2xl mx-auto text-center px-4 sm:px-6 pt-10 sm:pt-12 pb-10 sm:pb-12">
             {/* Logo */}
             <Image
               src="/jyopran-logo.png"
               alt="JyoPran Bistro"
-              width={220}
-              height={90}
-              className="mx-auto w-40 sm:w-48 lg:w-56 xl:w-64 h-auto"
+              width={280}
+              height={100}
+              className="mx-auto  w-[150px] sm:w-[180px] lg:w-[200px] xl:w-[210px] h-auto   "
             />
 
-
             {/* Description */}
-            <p className="mt-4
-max-w-2xl
-mx-auto
-text-sm
-sm:text-base
-leading-7
-sm:leading-8
-text-gray-400">
+            <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-gray-400">
               Premium dining experience with authentic flavours, elegant
               ambience, and unforgettable hospitality.
             </p>
@@ -90,22 +79,17 @@ text-gray-400">
             </div>
           </div>
 
-          {/* 
-          MAIN CONTENT
-     */}
+          {/*  MAIN CONTENT*/}
           <div className="max-w-6xl mx-auto px-6 ">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5
-sm:gap-6
-lg:gap-10
-xl:gap-16 py-10 sm:py-14
-lg:py-20 ">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-10 xl:gap-16 py-10 sm:py-14 lg:py-20 ">
               {/* Contact */}
-              <div className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5 sm:p-6 lg:p-8 transition-all
-duration-300
-hover:border-yellow-500
-hover:-translate-y-1">
-                <h3 className="text-xl sm:text-2xl font-serif text-yellow-500
-                text-center lg:text-start">Contact</h3>
+              <div className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5 sm:p-6 lg:p-8 transition-all duration-300 hover:border-yellow-500 hover:-translate-y-1">
+                <h3
+                  className="text-xl sm:text-2xl font-serif text-yellow-500
+                text-center lg:text-start"
+                >
+                  Contact
+                </h3>
 
                 <div className="flex justify-center items-center lg:justify-start items-center gap-3 my-5">
                   <span className="w-10 h-px bg-yellow-500"></span>
@@ -116,71 +100,64 @@ hover:-translate-y-1">
                 {/* Contact Items */}
                 <div className="space-y-5 sm:space-y-7 mt-8">
                   <div className="flex items-start justify-center lg:justify-start gap-4">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10
-transition-all
-duration-300
-group-hover:bg-yellow-500 flex items-center justify-center">
-                      <MapPin className="text-yellow-500
-transition-colors
-duration-300
-group-hover:text-black" size={20} />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10 transition-all duration-300 group-hover:bg-yellow-500 flex items-center justify-center">
+                      <MapPin
+                        className="text-yellow-500 transition-colors duration-300 group-hover:text-black"
+                        size={20}
+                      />
                     </div>
 
                     <div>
                       <h4 className="font-semibold">Address</h4>
-                      <p className="text-gray-400 text-sm sm:text-base now-wrap ">
-                       {settings.address}
-                      </p>
+                      <a
+                        href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3597.6268098240866!2d85.11292797361405!3d25.617314314559657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed5828b506080f%3A0xfc77d50513e2f25c!2sBoring%20Rd%2C%20Patna%2C%20Bihar!5e0!3m2!1sen!2sin!4v1785760576283!5m2!1sen!2sin"
+                        className="text-gray-400 text-sm sm:text-base now-wrap "
+                      >
+                        {settings.address}
+                      </a>
                     </div>
                   </div>
 
                   <div className="flex items-start justify-center lg:justify-start gap-4">
-                    <div className="
-                    
-                    
-                    w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10
-transition-all
-duration-300
-group-hover:bg-yellow-500 flex items-center justify-center">
-                      <Mail className="text-yellow-500
-transition-colors
-duration-300
-group-hover:text-black" size={20} />
+                    <div className=" w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10 transition-all duration-300 group-hover:bg-yellow-500 flex items-center justify-center">
+                      <Mail
+                        className="text-yellow-500 transition-colors duration-300 group-hover:text-black"
+                        size={20}
+                      />
                     </div>
                     <div>
                       <h4 className="font-semibold">Email</h4>
-                      <p className="text-gray-400 text-sm sm:text-base now-wrap">
+                      <a
+                        href="mailto:{settings.email}"
+                        className="text-gray-400 text-sm sm:text-base now-wrap"
+                      >
                         {settings.email}
-                      </p>
+                      </a>
                     </div>
                   </div>
 
                   <div className="flex items-start justify-center lg:justify-start gap-4">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10
-transition-all
-duration-300
-group-hover:bg-yellow-500 flex items-center justify-center">
-                      <Phone className="text-yellow-500
-transition-colors
-duration-300
-group-hover:text-black" size={20} />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-yellow-500/10 transition-all duration-300 group-hover:bg-yellow-500 flex items-center justify-center">
+                      <Phone
+                        className="text-yellow-500 transition-colors duration-300 group-hover:text-black"
+                        size={20}
+                      />
                     </div>
                     <div>
                       <h4 className="font-semibold">Phone</h4>
-                      <p className="text-gray-400 text-sm sm:text-base now-wrap">{settings.phone}</p>
+                      <a
+                        href="tel:{settings.phone}"
+                        className="text-gray-400 text-sm sm:text-base now-wrap"
+                      >
+                        {settings.phone}
+                      </a>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Quick Links */}
-              <div className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5
-sm:p-6
-lg:p-8 text-left
-transition-all
-duration-300
-hover:border-yellow-500
-hover:-translate-y-1">
+              <div className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5 sm:p-6 lg:p-8 text-left transition-all duration-300 hover:border-yellow-500 hover:-translate-y-1">
                 <h3 className="text-xl sm:text-2xl font-serif text-yellow-500 text-center lg:text-center">
                   Quick Links
                 </h3>
@@ -201,9 +178,7 @@ hover:-translate-y-1">
                           href={
                             item === "Home" ? "/" : `/${item.toLowerCase()}`
                           }
-                          className="inline-flex items-center gap-2 text-sm
-sm:text-base
-text-gray-300 hover:text-yellow-500 transition duration-300 group"
+                          className="inline-flex items-center gap-2 text-sm sm:text-base text-gray-300 hover:text-yellow-500 transition duration-300 group"
                         >
                           <ChevronRight
                             size={18}
@@ -218,9 +193,11 @@ text-gray-300 hover:text-yellow-500 transition duration-300 group"
               </div>
 
               {/* Newsletter */}
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-8">
-                <h3 className="text-2xl font-serif text-yellow-500
-                text-center lg:text-end">
+              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm  p-5 sm:p-6 lg:p-8 transition-all duration-300 hover:border-yellow-500 hover:-translate-y-1">
+                <h3
+                  className="text-2xl font-serif text-yellow-500
+                text-center lg:text-end"
+                >
                   Newsletter
                 </h3>
 
@@ -231,10 +208,7 @@ text-gray-300 hover:text-yellow-500 transition duration-300 group"
                 </div>
 
                 {/* Newsletter */}
-                <p className="text-sm
-sm:text-base
-leading-7
-text-gray-400 mt-8 mb-6 max-w-sm ml-auto lg:ml-auto lg:mr-0 mx-auto">
+                <p className="text-sm sm:text-base leading-7 text-gray-400 mt-8 mb-6 max-w-sm ml-auto lg:ml-auto lg:mr-0 mx-auto">
                   Subscribe to receive our latest offers, events and exclusive
                   discounts.
                 </p>
@@ -244,15 +218,10 @@ text-gray-400 mt-8 mb-6 max-w-sm ml-auto lg:ml-auto lg:mr-0 mx-auto">
                     type="email"
                     aria-label="Email address"
                     placeholder="Enter your email"
-                    className="w-full rounded-lg border border-gray-700 bg-transparent px-4 sm:px-5
-py-3 sm:py-4
-text-sm
-sm:text-base outline-none focus:border-yellow-500"
+                    className="w-full rounded-lg border border-gray-700 bg-transparent px-4 sm:px-5 py-3 sm:py-4 text-sm sm:text-base outline-none focus:border-yellow-500"
                   />
 
-                  <button className="mt-4 w-full rounded-lg bg-yellow-500 py-3 sm:py-4
-text-sm
-sm:text-base font-semibold text-black transition hover:bg-yellow-400">
+                  <button className="mt-4 w-full rounded-lg bg-yellow-500 py-3 sm:py-4 text-sm sm:text-base font-semibold text-black transition hover:bg-yellow-400">
                     Subscribe
                   </button>
                 </div>
@@ -260,26 +229,24 @@ sm:text-base font-semibold text-black transition hover:bg-yellow-400">
             </div>
           </div>
 
-          {/* 
-          SOCIAL ICONS
-     */}
+          {/*  SOCIAL ICONS*/}
 
           <div className="flex justify-center gap-4 sm:gap-6 py-5 max-w-6xl mx-auto ">
             <a
               href={settings.facebook}
-               target="_blank"
-  rel="noopener noreferrer" aria-label="Visit our Facebook page"
-              className="w-10 h-10
-sm:w-11
-sm:h-11 rounded-full border border-gray-700 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit our Facebook page"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gray-700 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition"
             >
               <FaFacebookF aria-hidden="true" />
             </a>
 
             <a
               href={settings.instagram}
-               target="_blank"
-  rel="noopener noreferrer" aria-label="Visit our Instagram page"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit our Instagram page"
               className="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition"
             >
               <FaInstagram aria-hidden="true" />
@@ -287,30 +254,18 @@ sm:h-11 rounded-full border border-gray-700 flex items-center justify-center hov
 
             <a
               href={settings.twitter}
-               target="_blank"
-  rel="noopener noreferrer" aria-label="Visit our Instagram page"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit our Instagram page"
               className="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition"
             >
-              <FaXTwitter aria-hidden="true"/>
+              <FaXTwitter aria-hidden="true" />
             </a>
-
           </div>
 
-          {/* 
-          COPYRIGHT
-    */}
+          {/* COPYRIGHT*/}
 
-          <div className="border-t
-border-gray-700
-py-5
-text-center
-text-xs
-sm:text-sm
-leading-6
-text-gray-500
-max-w-7xl
-mx-auto
-px-4">
+          <div className="border-t border-gray-700 py-5 text-center text-xs sm:text-sm leading-6 text-gray-500 max-w-7xl mx-auto px-4">
             © 2026{" "}
             <span className="text-yellow-500">{settings.restaurantName}</span> .
             || All Rights Reserved | crafted by

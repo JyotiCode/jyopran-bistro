@@ -37,34 +37,31 @@ export default function DashboardPage() {
     getBookings();
   }, []);
   // console.log(bookings);
-  
-  
 
   const totalTables = 50;
 
   //today booking
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-// Date after 14 days
-const twoWeeksLater = new Date();
-twoWeeksLater.setDate(today.getDate() + 14);
+  // Date after 14 days
+  const twoWeeksLater = new Date();
+  twoWeeksLater.setDate(today.getDate() + 14);
 
-const activeBookings = bookings.filter((booking) => {
-  const bookingDate = new Date(booking.date);
-  bookingDate.setHours(0, 0, 0, 0);
+  const activeBookings = bookings.filter((booking) => {
+    const bookingDate = new Date(booking.date);
+    bookingDate.setHours(0, 0, 0, 0);
 
-  return bookingDate >= today && bookingDate <= twoWeeksLater;
-}
-);
-const totalBookings = activeBookings.length;
+    return bookingDate >= today && bookingDate <= twoWeeksLater;
+  });
+  const totalBookings = activeBookings.length;
 
-// Convert today to YYYY-MM-DD string
-const todayString = today.toISOString().split("T")[0];
-  
-// Today's bookings
+  // Convert today to YYYY-MM-DD string
+  const todayString = today.toISOString().split("T")[0];
+
+  // Today's bookings
   const todayBookings = activeBookings.filter(
-    (booking) => booking.date ===todayString,
+    (booking) => booking.date === todayString,
   ).length;
 
   const todayActiveBookings = activeBookings.filter(
@@ -84,7 +81,7 @@ const todayString = today.toISOString().split("T")[0];
     return matchesSearch && matchesDate;
   });
 
-const sortedBookings = [...filteredBookings].sort((a, b) => b.id - a.id);
+  const sortedBookings = [...filteredBookings].sort((a, b) => b.id - a.id);
 
   const pendingBookings = activeBookings.filter(
     (booking) => booking.date === todayString && booking.status === "Pending",
@@ -108,54 +105,46 @@ const sortedBookings = [...filteredBookings].sort((a, b) => b.id - a.id);
         </h1>
 
         <p className="text-gray-500 mt-1 ">
-           Manage reservations, tables and restaurant activities.
+          Manage reservations, tables and restaurant activities.
         </p>
       </div>
-       
-  {/* <div className="mt-6 lg:mt-0 lg:ml-auto gap-5"> */}
-  <div className="flex flex-col lg:flex-row justify-between items-center  p-3">
 
- {/* Left */}
-  <div className="text-left">
-         {/* Date */}
-    <div className="bg-slate-200 rounded-2xl px-6 py-4 text-center min-w-[140px]">
-      <p className="text-xs uppercase text-slate-500">
-        Today
-      </p>
+      {/* <div className="mt-6 lg:mt-0 lg:ml-auto gap-5"> */}
+      <div className="flex flex-col lg:flex-row justify-between items-center  p-3">
+        {/* Left */}
+        <div className="text-left">
+          {/* Date */}
+          <div className="bg-slate-200 rounded-2xl px-6 py-4 text-center min-w-[140px]">
+            <p className="text-xs uppercase text-slate-500">Today</p>
 
-       <h2 className="text-2xl font-bold text-slate-800">
-        {new Date().toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "short",
-        })}
-      </h2>
-      <p className="text-sm text-slate-500">
-        {new Date().toLocaleDateString("en-IN", {
-          weekday: "long",
-        })}
-      </p>
-    </div>
-    </div>
+            <h2 className="text-2xl font-bold text-slate-800">
+              {new Date().toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+              })}
+            </h2>
+            <p className="text-sm text-slate-500">
+              {new Date().toLocaleDateString("en-IN", {
+                weekday: "long",
+              })}
+            </p>
+          </div>
+        </div>
 
-<div className="mt-6 lg:mt-0 flex gap-5 lg:ml-auto">
-     {/* Time */}
-    <div className="bg-amber-500 rounded-2xl px-6 py-4 text-center min-w-[140px]">
-      <p className="text-xs uppercase text-white/80">
-        Current Time
-      </p>
-       <h2 className="text-2xl font-bold text-white">
-        {new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        })}
-      </h2>
-      <p className="text-sm text-white/80">
-        Restaurant Open
-      </p>
-    </div>
-  </div>
-  </div>
-
+        <div className="mt-6 lg:mt-0 flex gap-5 lg:ml-auto">
+          {/* Time */}
+          <div className="bg-amber-500 rounded-2xl px-6 py-4 text-center min-w-[140px]">
+            <p className="text-xs uppercase text-white/80">Current Time</p>
+            <h2 className="text-2xl font-bold text-white">
+              {new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </h2>
+            <p className="text-sm text-white/80">Restaurant Open</p>
+          </div>
+        </div>
+      </div>
 
       {/* Dashboard Cards */}
       <DashboardCards
@@ -168,7 +157,7 @@ const sortedBookings = [...filteredBookings].sort((a, b) => b.id - a.id);
         cancelledBookings={cancelledBookings}
       />
 
-      <QuickActions/>
+      <QuickActions />
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2">
@@ -182,14 +171,16 @@ const sortedBookings = [...filteredBookings].sort((a, b) => b.id - a.id);
         <RecentReservations bookings={activeBookings} />
       </div>
 
-      
-      <ReservationTable bookings={sortedBookings} search={search}
-  setSearch={setSearch}
-  selectedDate={selectedDate}
-  setSelectedDate={setSelectedDate}
-  setBookings={setBookings}
-  statusFilter={statusFilter}
-  setStatusFilter={setStatusFilter} />
+      <ReservationTable
+        bookings={sortedBookings}
+        search={search}
+        setSearch={setSearch}
+        selectedDate={selectedDate}
+        setSelectedDate={setSelectedDate}
+        setBookings={setBookings}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
+      />
     </section>
   );
 }

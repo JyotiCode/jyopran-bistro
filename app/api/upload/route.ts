@@ -15,42 +15,29 @@ export async function POST(req: Request) {
       });
     }
 
-
     const bytes = await file.arrayBuffer();
 
     const buffer = Buffer.from(bytes);
 
-
     const fileName = `${Date.now()}-${file.name}`;
 
-
-    const uploadPath = path.join(
-      process.cwd(),
-      "public/uploads",
-      fileName
-    );
-
+    const uploadPath = path.join(process.cwd(), "public/uploads", fileName);
 
     await fs.writeFile(uploadPath, buffer);
-
 
     return NextResponse.json({
       success: true,
       imagePath: `/uploads/${fileName}`,
     });
-
-
   } catch (error) {
-
     return NextResponse.json(
       {
-        success:false,
-        message:"Upload failed"
+        success: false,
+        message: "Upload failed",
       },
       {
-        status:500
-      }
+        status: 500,
+      },
     );
-
   }
 }

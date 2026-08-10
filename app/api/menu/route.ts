@@ -5,37 +5,36 @@ import path from "path";
 const filePath = path.join(process.cwd(), "public/data/menu.json");
 
 //add new Item
-export async  function POST(req:Request) {
-     try{
-          const newItem=await req.json();
-          const file=await fs.readFile(filePath, "utf-8");
-          const menu =JSON.parse(file);
+export async function POST(req: Request) {
+  try {
+    const newItem = await req.json();
+    const file = await fs.readFile(filePath, "utf-8");
+    const menu = JSON.parse(file);
 
-//           const nextId =
-//   menu.length > 0
-//     ? Math.max(...menu.map((item: { id: number }) => item.id)) + 1
-//     : 1;
+    //           const nextId =
+    //   menu.length > 0
+    //     ? Math.max(...menu.map((item: { id: number }) => item.id)) + 1
+    //     : 1;
 
-// newItem.id = nextId;
+    // newItem.id = nextId;
 
-          newItem.id = Date.now();
+    newItem.id = Date.now();
 
-           menu.push(newItem);
+    menu.push(newItem);
 
-           await fs.writeFile(filePath, JSON.stringify(menu, null, 2));
+    await fs.writeFile(filePath, JSON.stringify(menu, null, 2));
 
-           return NextResponse.json({
+    return NextResponse.json({
       success: true,
       message: "Menu item added successfully",
     });
-
-     }catch (error) {
+  } catch (error) {
     return NextResponse.json(
       {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -49,7 +48,7 @@ export async function PUT(req: Request) {
     const menu = JSON.parse(file);
 
     const index = menu.findIndex(
-      (item: { id: number }) => item.id === updatedItem.id
+      (item: { id: number }) => item.id === updatedItem.id,
     );
 
     if (index === -1) {
@@ -58,7 +57,7 @@ export async function PUT(req: Request) {
           success: false,
           message: "Menu item not found",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -76,7 +75,7 @@ export async function PUT(req: Request) {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -88,32 +87,21 @@ export async function DELETE(req: Request) {
     const file = await fs.readFile(filePath, "utf-8");
     const menu = JSON.parse(file);
 
-    const updatedMenu = menu.filter(
-      (item: { id: number }) => item.id !== id
-    );
+    const updatedMenu = menu.filter((item: { id: number }) => item.id !== id);
 
-    await fs.writeFile(
-      filePath,
-      JSON.stringify(updatedMenu, null, 2)
-    );
+    await fs.writeFile(filePath, JSON.stringify(updatedMenu, null, 2));
 
     return NextResponse.json({
       success: true,
       message: "Menu item deleted successfully",
     });
-
   } catch (error) {
     return NextResponse.json(
       {
         success: false,
         message: "Something went wrong",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-
-
-
- 
-

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,7 +10,7 @@ import {
   Settings,
 } from "lucide-react";
 
- const quickActions = [
+const quickActions = [
   {
     title: "New Reservation",
     href: "/admin/reservations/new/",
@@ -44,18 +44,14 @@ import {
 ];
 
 export default function QuickActions() {
-     const pathname = usePathname();
+  const pathname = usePathname();
   return (
     <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-slate-800">
-          Quick Actions
-        </h2>
-        <p className="text-sm text-slate-500">
-          Frequently used shortcuts
-        </p>
+        <h2 className="text-xl font-bold text-slate-800">Quick Actions</h2>
+        <p className="text-sm text-slate-500">Frequently used shortcuts</p>
       </div>
-       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
         {quickActions.map((action) => {
           const Icon = action.icon;
 
@@ -75,13 +71,9 @@ ${
               >
                 <Icon className="text-white" size={26} />
               </div>
-               <h3 className="font-semibold text-slate-800">
-                {action.title}
-              </h3>
+              <h3 className="font-semibold text-slate-800">{action.title}</h3>
 
-              <p className="text-sm text-slate-500 mt-1">
-                Open
-              </p>
+              <p className="text-sm text-slate-500 mt-1">Open</p>
             </Link>
           );
         })}
@@ -89,4 +81,3 @@ ${
     </div>
   );
 }
-

@@ -24,27 +24,24 @@ export async function POST(request: Request) {
 
     //Check if booking exists
     if (!booking) {
-  return NextResponse.json(
-    {
-      success: false,
-      message: "Booking not found",
-    },
-    { status: 404 }
-  );
-}
-//update status
-booking.status = status;
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Booking not found",
+        },
+        { status: 404 },
+      );
+    }
+    //update status
+    booking.status = status;
 
-//save back to json
-await fs.writeFile(
-  filePath,
-  JSON.stringify(bookings, null, 2)
-);
-//success
-return NextResponse.json({
-  success: true,
-  message: "Booking status updated successfully",
-});
+    //save back to json
+    await fs.writeFile(filePath, JSON.stringify(bookings, null, 2));
+    //success
+    return NextResponse.json({
+      success: true,
+      message: "Booking status updated successfully",
+    });
   } catch (error) {
     return NextResponse.json(
       {

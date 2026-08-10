@@ -1,9 +1,4 @@
-import {
-  UtensilsCrossed,
-  ChefHat,
-  Bike,
-  HeartHandshake,
-} from "lucide-react";
+import { UtensilsCrossed, ChefHat, Bike, HeartHandshake } from "lucide-react";
 
 const strengths = [
   {
@@ -60,24 +55,16 @@ export default function Strengths() {
                 className="bg-[#1f1f1f] p-6 sm:p-8 xl:p-10 rounded-xl text-center hover:-translate-y-2 hover:border hover:border-yellow-500 transition-all duration-300"
               >
                 <div className="flex justify-center mb-6">
-                  <div className="w-16
-h-16
-sm:w-20
-sm:h-20 rounded-full bg-[#2a2a2a] flex items-center justify-center">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#2a2a2a] flex items-center justify-center">
                     <Icon className="text-yellow-500 w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12" />
                   </div>
                 </div>
 
-                <h3 className="text-white text-xl
-sm:text-2xl xl:text-3xl font-serif mb-3
-sm:mb-4">
+                <h3 className="text-white text-xl sm:text-2xl xl:text-3xl font-serif mb-3 sm:mb-4">
                   {item.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm
-sm:text-base xl:text-lg
-leading-6
-sm:leading-7">
+                <p className="text-gray-400 text-sm sm:text-base md:text-lg leading-7 sm:leading-8   xl:text-lg">
                   {item.description}
                 </p>
               </div>
