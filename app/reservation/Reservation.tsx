@@ -332,7 +332,7 @@ export default function page() {
   const checkAvailability = async (date: string, time: string) => {
     if (!date || !time) return;
 
-    const response = await fetch(`/api/availability?date=${date}&time=${time}`);
+    const response = await fetch(`/api/availabilty?date=${date}&time=${time}`);
 
     const data = await response.json();
 

@@ -64,10 +64,11 @@ export default function Navbar({ isScrolled }: NavbarProps) {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 bg-[#0F172B] lg:bg-transparent transition-all duration-300
-    ${showNavbar ? "translate-y-0" : "lg:-translate-y-full"}
-      ${isScrolled ? "top-0 bg-[#0F172B]" : "top-12 bg-transparent"}`}
-      >
+        ${showNavbar ? "translate-y-0" : "lg:-translate-y-full"}
+        ${isScrolled ? "top-0 bg-[#0F172B]" : "top-12 bg-transparent"}`}>
+
         <div className="container mx-auto flex h-16 sm:h-18 lg:h-20 xl:h-24 max-w-7xl items-center px-4 sm:px-6 lg:px-8 xl:px-10">
+          
           {/* logo */}
           <div className="flex-1 ">
             <Link href="/" className="flex items-center gap-3  ">

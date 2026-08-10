@@ -39,9 +39,8 @@ export default function Hero() {
 
       {/* Content */}
       <div
-        className="relative z-10 flex  items-center justify-center px-4 sm:px-6 lg:px-8 text-center max-w-6xl mx-auto 
-      "
-      >
+        className="relative z-10 flex  items-center justify-center px-4 sm:px-6 lg:px-8 text-center max-w-6xl mx-auto">
+          
         {/* pt-24 sm:pt-28 lg:pt-36   */}
         <div className="max-w-4xl mx-auto">
           <p
